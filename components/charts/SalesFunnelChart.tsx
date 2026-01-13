@@ -1,6 +1,8 @@
+
 import React from 'react';
 import { FunnelChart, Tooltip, Funnel, LabelList, ResponsiveContainer } from 'recharts';
 import { salesFunnelData } from '../../data/mockData';
+import { CHART_TOOLTIP_STYLE } from './ChartUtils';
 
 const SalesFunnelChart: React.FC = () => {
   return (
@@ -8,19 +10,16 @@ const SalesFunnelChart: React.FC = () => {
       <ResponsiveContainer>
         <FunnelChart>
           <Tooltip 
-            contentStyle={{ 
-              backgroundColor: 'rgba(17, 24, 39, 0.8)', 
-              borderColor: '#374151',
-              borderRadius: '0.5rem'
-            }}
-            labelStyle={{ color: '#d1d5db' }}
+            contentStyle={CHART_TOOLTIP_STYLE}
+            itemStyle={{ color: '#d1d5db' }}
           />
           <Funnel
             dataKey="value"
             data={salesFunnelData}
             isAnimationActive
+            stroke="none"
           >
-            <LabelList position="right" fill="#fff" stroke="none" dataKey="name" />
+            <LabelList position="right" fill="#9ca3af" stroke="none" dataKey="name" fontSize={11} />
           </Funnel>
         </FunnelChart>
       </ResponsiveContainer>

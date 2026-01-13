@@ -1,17 +1,21 @@
+
 import React, { useState } from 'react';
 import Dashboard from './components/Dashboard';
 import Navbar from './components/Navbar';
 import Analytics from './components/Analytics';
 import Customers from './components/Customers';
 import Placeholder from './components/Placeholder';
+import Home from './components/Home';
 
-export type Page = 'Dashboard' | 'Analytics' | 'Customers' | 'Settings';
+export type Page = 'Inicio' | 'Dashboard' | 'Analytics' | 'Customers' | 'Settings';
 
 function App() {
-  const [currentPage, setCurrentPage] = useState<Page>('Dashboard');
+  const [currentPage, setCurrentPage] = useState<Page>('Inicio');
 
   const renderContent = () => {
     switch (currentPage) {
+      case 'Inicio':
+        return <Home onNavigate={() => setCurrentPage('Dashboard')} />;
       case 'Dashboard':
         return <Dashboard />;
       case 'Analytics':
@@ -21,7 +25,7 @@ function App() {
       case 'Settings':
         return <Placeholder title="Settings" />;
       default:
-        return <Dashboard />;
+        return <Home onNavigate={() => setCurrentPage('Dashboard')} />;
     }
   };
   
@@ -33,7 +37,7 @@ function App() {
       </main>
       <footer className="text-center p-4 text-gray-500 text-sm border-t border-gray-800 mt-8">
         <div className="flex justify-center space-x-6 mb-2">
-            <a href="/" className="hover:text-cyan-400 transition-colors">Inicio</a>
+            <button onClick={() => setCurrentPage('Inicio')} className="hover:text-cyan-400 transition-colors">Inicio</button>
             <a href="/CHANGELOG.md" target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400 transition-colors">Changelog</a>
             <a href="/TECHNICAL_DOCUMENTATION.md" target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400 transition-colors">Documentación</a>
         </div>

@@ -1,8 +1,10 @@
+
 import React, { useState } from 'react';
 import { MenuIcon, CloseIcon } from './icons/MenuIcons';
 import { Page } from '../App';
 
 const navLinks: { name: Page }[] = [
+    { name: 'Inicio' },
     { name: 'Dashboard' },
     { name: 'Analytics' },
     { name: 'Customers' },
@@ -27,7 +29,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentPage, setCurrentPage }) => {
             <div className="container mx-auto px-4 sm:px-6">
                 <div className="flex items-center justify-between h-16">
                     {/* Logo/Title */}
-                    <div className="flex-shrink-0">
+                    <div className="flex-shrink-0 cursor-pointer" onClick={() => handleNavClick('Inicio')}>
                         <h1 className="text-xl sm:text-2xl font-bold font-heading bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-teal-500">
                             CRM Dashboard Pro
                         </h1>

@@ -1,3 +1,4 @@
+
 import { FunnelData, PieData, BarData, Activity, RecentActivityItem, Customer, RevenueData, DealStageData } from '../types';
 
 export const salesFunnelData: FunnelData[] = [
@@ -64,4 +65,8 @@ export const revenueData: RevenueData[] = [
 export const dealStageData: DealStageData[] = [
   { stage: 'Prospecto', count: 120 }, { stage: 'Calificado', count: 95 }, { stage: 'Propuesta', count: 75 },
   { stage: 'Negociación', count: 50 }, { stage: 'Cerrado', count: 35 },
+];
+
+export const sparklineData = [
+  { value: 400 }, { value: 300 }, { value: 500 }, { value: 450 }, { value: 700 }, { value: 600 }, { value: 900 }
 ];

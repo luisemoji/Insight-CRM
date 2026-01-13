@@ -1,3 +1,4 @@
+
 export interface FunnelData {
   name: string;
   value: number;
@@ -38,6 +39,7 @@ export enum WidgetType {
   CampaignPerformance = 'CAMPAIGN_PERFORMANCE',
   ActivityHeatmap = 'ACTIVITY_HEATMAP',
   RecentActivity = 'RECENT_ACTIVITY',
+  AIInsights = 'AI_INSIGHTS',
 }
 
 export interface WidgetConfig {
@@ -64,4 +66,17 @@ export interface RevenueData {
 export interface DealStageData {
   stage: string;
   count: number;
+}
+
+export interface AIRecommendation {
+  title: string;
+  description: string;
+  priority: 'High' | 'Medium' | 'Low';
+}
+
+export type DateRangeOption = '7D' | '30D' | '90D' | '12M' | 'YTD' | 'CUSTOM';
+
+export interface DateRange {
+  option: DateRangeOption;
+  label: string;
 }
